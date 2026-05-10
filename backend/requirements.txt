@@ -1,0 +1,5 @@
+flask
+flask-cors
+numpy
+tensorflow; python_version < "3.13"
+tflite-runtime; platform_system != "Windows"

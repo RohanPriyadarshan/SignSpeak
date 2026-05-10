@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SignSpeak - Real-Time Sign Language Translator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="header card">
+      <h1>SignSpeak</h1>
+      <p>Real-Time Sign Language Translator</p>
+    </header>
+
+    <section class="card camera-section">
+      <div class="section-head">
+        <h2>Camera Feed</h2>
+        <span id="status-pill" class="status-pill idle">Initializing...</span>
+      </div>
+      <div class="camera-wrapper">
+        <video id="input-video" playsinline></video>
+        <canvas id="output-canvas"></canvas>
+      </div>
+      <p id="camera-status" class="muted">Initializing camera...</p>
+    </section>
+
+    <section class="card status-grid">
+      <div class="stat">
+        <h3>Predicted Gesture</h3>
+        <p id="prediction" class="highlight prediction-large">-</p>
+      </div>
+      <div class="stat">
+        <h3>Current Word</h3>
+        <p id="current-word">-</p>
+      </div>
+      <div class="stat">
+        <h3>Final Sentence</h3>
+        <p id="final-sentence">-</p>
+      </div>
+    </section>
+
+    <section class="card controls">
+      <button id="btn-add"><i class="fa-solid fa-plus"></i><span>Add Letter</span></button>
+      <button id="btn-space"><i class="fa-solid fa-text-width"></i><span>Space</span></button>
+      <button id="btn-clear"><i class="fa-solid fa-trash"></i><span>Clear</span></button>
+      <button id="btn-autocorrect"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Auto-Correct</span></button>
+      <button id="btn-speak"><i class="fa-solid fa-volume-high"></i><span>Speak</span></button>
+    </section>
+
+    <footer class="app-footer">
+      Project created by <strong>Rohan Priyadarshan</strong>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
